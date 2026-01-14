@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { toggleTheme, getStoredTheme, type Theme } from "@/lib/theme";
 import { Hero } from "@/components/layout/Hero";
+import { ProjectGrid } from "@/components/layout/ProjectGrid";
 
 export default function Home() {
     const [currentTheme, setCurrentTheme] = useState<Theme>("rich");
@@ -29,16 +30,15 @@ export default function Home() {
             {/* Hero Section */}
             <Hero />
 
-            {/* Projects Section - Placeholder for Story 1.5 */}
-            <section id="projects" className="min-h-screen px-4 py-16">
-                <div className="max-w-7xl mx-auto">
-                    <h2 className="text-4xl font-bold text-center mb-8 text-gradient">
-                        Featured Projects
-                    </h2>
-                    <p className="text-center text-foreground-secondary text-lg">
-                        Project grid will be implemented in Story 1.5
-                    </p>
-                </div>
+            {/* Projects Section */}
+            <section id="projects" className="max-w-7xl mx-auto px-4 py-16 md:py-24">
+                <ProjectGrid
+                    featuredOnly={false}
+                    onProjectClick={(projectId) => {
+                        // Future (Epic 2): Open modal with project details
+                        console.log("Open project:", projectId);
+                    }}
+                />
             </section>
         </main>
     );
