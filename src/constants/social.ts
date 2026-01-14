@@ -23,14 +23,14 @@ export const socialLinks: SocialLink[] = [
     {
         platform: "email",
         label: "Email",
-        url: "mailto:daffaalfandy@example.com",
+        url: "mailto:me@daffaalfandy.dev",
         icon: "mail",
         order: 3,
     },
     {
         platform: "website",
         label: "Website",
-        url: "https://daffaalfandy.com",
+        url: "https://daffaalfandy.dev",
         icon: "globe",
         order: 4,
     },
