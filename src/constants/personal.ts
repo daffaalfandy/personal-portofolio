@@ -9,13 +9,8 @@ export const personalInfo: PersonalInfo = {
   name: "Daffa Alfandy",
   title: "Full-Stack Developer & Software Engineer",
   introduction: `
-I'm a passionate software engineer with expertise in building modern web applications and scalable systems.
-
-With a strong foundation in **TypeScript**, **React**, **Next.js**, and **Node.js**, I craft elegant solutions that prioritize both developer experience and end-user satisfaction.
-
-I believe in writing clean, maintainable code and continuously learning new technologies to stay at the forefront of web development.
+  Dedicated Software Engineer with expertise in PHP, Golang, Python, and JavaScript. Proven ability to deliver optimized and scalable solutions, including efficient REST APIs, AI-powered applications, and system performance enhancements. Reduced the Run Payroll process duration by up to 50%. Experienced in cross-functional collaboration, TDD, Clean Architecture, and AWS services. Recent experience building AI-powered applications using AWS Bedrock and RAG.
   `.trim(),
   email: "daffaalfandy@gmail.com",
-  avatarUrl: "/images/avatar.jpg",
-  resumeUrl: "/docs/Daffa-Alfandy-Resume.pdf",
+  avatarUrl: "/images/profile-picture.png",
 };

@@ -198,9 +198,6 @@ export interface PersonalInfo {
 
     /** Profile image URL */
     avatarUrl?: string;
-
-    /** Resume/CV download URL */
-    resumeUrl?: string;
 }
 
 // ============================================================================

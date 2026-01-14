@@ -92,13 +92,6 @@ export const Hero = () => {
                             >
                                 {isTerminal ? "[View Projects]" : "View Projects"}
                             </a>
-                            <a
-                                href={personalInfo.resumeUrl}
-                                download
-                                className="px-6 py-3 border border-border-accent text-accent rounded-lg font-medium hover:bg-accent/10 transition-all duration-300"
-                            >
-                                {isTerminal ? "[Download Resume]" : "Download Resume"}
-                            </a>
                         </motion.div>
                     </div>
 
@@ -124,7 +117,7 @@ export const Hero = () => {
                                 <img
                                     src={personalInfo.avatarUrl}
                                     alt={personalInfo.name}
-                                    className="w-32 h-32 rounded-full border-2 border-accent shadow-glow"
+                                    className="w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-accent shadow-glow object-cover object-top"
                                 />
                             </div>
                         )}

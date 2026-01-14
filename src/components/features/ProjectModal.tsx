@@ -6,6 +6,7 @@ import { useKeyPress } from "@/hooks/useKeyPress";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { ImageGallery } from "./ImageGallery";
+import ReactMarkdown from "react-markdown";
 
 /**
  * Project Modal Component
@@ -177,13 +178,13 @@ export const ProjectModal = () => {
                             </h2>
 
                             {/* Tech Stack Tags */}
-                            <div className="flex flex-wrap gap-2 mb-6">
+                            <div className="flex flex-wrap gap-2 mb-8">
                                 {project.techStack.map((tech) => (
                                     <span
                                         key={tech}
-                                        className={`px-3 py-1 text-sm rounded-full ${isTerminal
-                                            ? "border border-accent text-accent font-mono"
-                                            : "bg-accent/20 text-accent"
+                                        className={`px-3 py-1 text-sm rounded-full transition-all duration-300 ${isTerminal
+                                            ? "border border-accent text-accent font-mono hover:bg-accent hover:text-background"
+                                            : "bg-white/5 border border-white/10 text-foreground-secondary hover:text-accent hover:border-accent/50 hover:bg-accent/5 hover:shadow-glow backdrop-blur-md"
                                             }`}
                                     >
                                         {isTerminal ? `[${tech}]` : tech}
@@ -192,14 +193,50 @@ export const ProjectModal = () => {
                             </div>
 
                             {/* Full Description */}
-                            <div className="prose prose-invert max-w-none mb-6">
-                                <div className="text-foreground-secondary leading-relaxed whitespace-pre-line">
+                            <div className="mb-8">
+                                <ReactMarkdown
+                                    components={{
+                                        // Hide H1 as it replicates the modal title
+                                        h1: () => null,
+                                        // Stylish H2 headers
+                                        h2: ({ children }) => (
+                                            <h2 className={`text-2xl font-bold mt-8 mb-4 pb-2 border-b border-white/10 ${isTerminal ? "text-accent font-mono" : "text-foreground"}`}>
+                                                {children}
+                                            </h2>
+                                        ),
+                                        // Accentuated bold text
+                                        strong: ({ children }) => (
+                                            <strong className={isTerminal ? "text-accent" : "text-accent font-semibold drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]"}>
+                                                {children}
+                                            </strong>
+                                        ),
+                                        // Standard paragraphs
+                                        p: ({ children }) => (
+                                            <p className="text-foreground-secondary leading-relaxed mb-4">
+                                                {children}
+                                            </p>
+                                        ),
+                                        // Custom list styling
+                                        ul: ({ children }) => (
+                                            <ul className="space-y-3 mb-6">
+                                                {children}
+                                            </ul>
+                                        ),
+                                        // List items with custom icons
+                                        li: ({ children }) => (
+                                            <li className="flex items-start gap-3 text-foreground-secondary">
+                                                <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${isTerminal ? "bg-accent" : "bg-accent shadow-[0_0_8px_currentColor]"}`} />
+                                                <span>{children}</span>
+                                            </li>
+                                        ),
+                                    }}
+                                >
                                     {project.fullDescription}
-                                </div>
+                                </ReactMarkdown>
                             </div>
 
                             {/* Links */}
-                            <div className="flex flex-wrap gap-4">
+                            <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
                                 {project.liveUrl && (
                                     <a
                                         href={project.liveUrl}

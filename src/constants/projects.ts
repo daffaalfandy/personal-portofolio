@@ -9,76 +9,133 @@ import { Project } from "@/types/domain";
  */
 export const projects: Project[] = [
     {
-        id: "personal-portfolio",
-        title: "Personal Portfolio Website",
-        shortDescription: "A high-performance, dual-mode portfolio showcasing engineering excellence.",
+        id: "dcr-be",
+        title: "DCR (Data Change Request) Backend",
+        shortDescription: "Centralized Data Change Request Backend for all departments.",
         fullDescription: `
-# Personal Portfolio
+# DCR (Data Change Request) Backend
 
-A modern portfolio website featuring:
+A centralized Data Change Request Backend for all departments in the Company.
 
-- **Dual Mode Display**: Toggle between "Rich" (Glassmorphism) and "Terminal" (Developer) aesthetics
-- **Zero-Latency Navigation**: Instant project details via modals
-- **Real-time Performance Metrics**: Live FPS monitoring
-- **GitOps Content Management**: All content managed via static files
+## Key Features
 
-Built with Next.js 14, TypeScript, Tailwind CSS, and Framer Motion.
+- **Multiple Database Connection**: Support multiple database connections for different departments, including MySQL, PostgreSQL, and Oracle.
+- **Multiple Approval Layer**: Support multiple approval layers for different departments.
+- **Dynamic Database Connection**: Support dynamic database connection based on the database configuration.
+- **Rich Historical Data**: Rich historical data with detailed change history.  
+
+## Technology Stack
+
+- **Backend**: Laravel 12, PHP 8.2
+- **Database**: MySQL, PostgreSQL, Oracle
     `,
         techStack: [
-            "Next.js 14",
-            "TypeScript",
-            "Tailwind CSS",
-            "Framer Motion",
-            "Zustand",
+            "Laravel",
+            "PHP",
+            "MySQL",
+            "PostgreSQL",
+            "Oracle",
         ],
-        liveUrl: "https://daffaalfandy.vercel.app",
-        repoUrl: "https://github.com/daffaalfandy/personal-portfolio",
         images: [
-            "https://placehold.co/1200x800/0A0A0A/3B82F6?text=Portfolio+Hero&font=montserrat",
-            "https://placehold.co/1200x800/0A0A0A/8B5CF6?text=Project+Grid&font=montserrat",
-            "https://placehold.co/1200x800/0A0A0A/EC4899?text=Modal+View&font=montserrat",
-            "https://placehold.co/1200x800/0A0A0A/10B981?text=Terminal+Mode&font=montserrat",
+            "https://placehold.co/1200x800/0A0A0A/3B82F6?text=DCR&font=montserrat",
         ],
-        date: "2026-01-13",
+        date: "2026-01-09",
         featured: true,
-        category: "web-app",
+        category: "tool",
         order: 1,
     },
     {
-        id: "voting-app",
-        title: "E-Voting System",
-        shortDescription: "Real-time election platform with Firebase and Next.js.",
+        id: "judo-command-center",
+        title: "Judo Command Center",
+        shortDescription: "Offline-first desktop app for streamlined Judo competition management.",
         fullDescription: `
-# E-Voting System
+# Judo Command Center
 
-A secure, real-time voting platform for local elections featuring:
+**Athletes Management System for Judo Competitions**
 
-- **Kiosk Mode**: Touch-optimized voting interface
-- **Admin Dashboard**: Remote election control
-- **Real-time Results**: Live vote aggregation
-- **Firebase Integration**: Serverless backend
+A powerful, offline-first desktop application designed to streamline athlete registration, roster management, and tournament preparation for Judo coaches and administrators. Built with Electron, React, and SQLite for maximum performance and reliability.
 
-Perfect for small-scale elections and community voting.
+## Key Features
+
+- **Lightning Fast**: Sub-100ms response time for roster filtering operations.
+- **100% Offline**: No internet connection required for core functionality.
+- **Crash Resilient**: SQLite WAL mode ensures data integrity even during power loss.
+- **Professional Output**: Generate tournament-ready PDFs and roster exports.
+- **Advanced Analytics**: Automated tournament history and medal tracking.
+
+## Technology Stack
+
+- **Core**: Electron, Electron Forge, Vite
+- **Frontend**: React 19, TypeScript, Tailwind CSS
+- **Backend**: SQLite (better-sqlite3), Zod
+- **State**: Zustand
     `,
         techStack: [
-            "Next.js",
+            "Electron",
+            "React",
+            "TypeScript",
+            "SQLite",
+            "Tailwind CSS",
+            "Zustand",
+        ],
+        images: [
+            "/images/athlete-management-system/1.png",
+            "/images/athlete-management-system/2.png",
+            "/images/athlete-management-system/3.png",
+            "/images/athlete-management-system/4.png",
+        ],
+        date: "2026-01-09",
+        featured: true,
+        category: "tool",
+        order: 2,
+        repoUrl: "https://github.com/daffaalfandy/athletes-management-system",
+    },
+    {
+        id: "voting-app",
+        title: "e-Voting RT",
+        shortDescription: "A real-time e-voting system for RT elections with remote control capabilities.",
+        fullDescription: `
+# e-Voting RT
+
+**Sistem Pemilihan Digital RT**
+
+A real-time e-voting system for RT Chairman elections with remote control capabilities, designed for simplicity and accessibility.
+
+## ✨ Key Features
+
+- **Dual Interface Architecture**: Specialized views for Kiosk (Voter) and Admin (Committee).
+- **Real-Time Synchronization**: Sub-2-second state updates via Firebase Realtime Database.
+- **Secure Authentication**: Event PIN protection and session management.
+- **Live State Machine**: Managed states from LOCKED → READY → VOTING → COMPLETED.
+- **Accessible Design**: High-contrast UI with large touch targets for elderly accessibility.
+
+## 🚀 Technical Highlights
+
+- **Next.js 14**: Leveraging App Router for seamless navigation.
+- **Firebase RTDB**: Instantaneous state synchronization across devices.
+- **Client-Side Aggregation**: Zero-latency vote counting and results display.
+- **Tailwind CSS**: Custom design system with "Coblos Green" and "Deep Slate Blue".
+    `,
+        techStack: [
+            "Next.js 14",
             "Firebase",
             "TypeScript",
             "Tailwind CSS",
             "Radix UI",
+            "Lucide React",
         ],
-        liveUrl: "https://voting-app-demo.vercel.app",
-        repoUrl: "https://github.com/daffaalfandy/voting-app",
+        repoUrl: "https://github.com/daffaalfandy/e-voting-system",
         images: [
-            "https://placehold.co/1200x800/0A0A0A/F59E0B?text=Kiosk+Mode&font=montserrat",
-            "https://placehold.co/1200x800/0A0A0A/EF4444?text=Admin+Dashboard&font=montserrat",
-            "https://placehold.co/1200x800/0A0A0A/06B6D4?text=Live+Results&font=montserrat",
+            "/images/e-voting-management/1.png",
+            "/images/e-voting-management/2.png",
+            "/images/e-voting-management/3.png",
+            "/images/e-voting-management/4.png",
         ],
         date: "2026-01-11",
         featured: true,
         category: "web-app",
-        order: 2,
-    },
+        order: 3,
+    }
     // Add more projects here as needed
 ];
 
