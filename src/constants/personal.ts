@@ -13,4 +13,10 @@ export const personalInfo: PersonalInfo = {
   `.trim(),
   email: "daffaalfandy@gmail.com",
   avatarUrl: "/images/profile-picture.png",
+  typingTitles: [
+    "Daffa Alfandy",
+    "A Software Engineer",
+    "A Full-Stack Developer",
+    "A Problem Solver"
+  ],
 };

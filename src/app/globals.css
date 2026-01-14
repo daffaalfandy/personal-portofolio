@@ -272,11 +272,18 @@
     box-shadow: var(--shadow-glow);
   }
 
-  /* Terminal Cursor Animation */
-  .terminal-cursor::after {
-    content: "▋";
+
+
+  /* Typewriter Cursor (Rich & Terminal Modes) */
+  .typewriter-cursor::after {
+    content: "|";
     animation: blink 1s step-end infinite;
-    color: var(--accent-primary);
+    margin-left: 2px;
+    font-weight: 200;
+  }
+
+  [data-theme="terminal"] .typewriter-cursor::after {
+    content: "▋";
   }
 
   @keyframes blink {

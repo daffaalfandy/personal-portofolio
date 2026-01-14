@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Hero } from "@/components/layout/Hero";
 import { ProjectGrid } from "@/components/layout/ProjectGrid";
 import { ContactSection } from "@/components/layout/ContactSection";
+import { SkillsSection } from "@/components/layout/SkillsSection";
 import { ProjectModal } from "@/components/features/ProjectModal";
 import { ThemeToggle } from "@/components/features/ThemeToggle";
 import { PerformanceHUD } from "@/components/features/PerformanceHUD";
@@ -37,6 +38,9 @@ export default function Home() {
                     onProjectClick={openProject}
                 />
             </section>
+
+            {/* Skills Section */}
+            <SkillsSection />
 
             {/* Contact Section */}
             <ContactSection />

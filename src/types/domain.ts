@@ -132,6 +132,7 @@ export type SkillCategory =
     | "backend"
     | "database"
     | "devops"
+    | "ai-ml"
     | "design"
     | "other";
 
@@ -198,6 +199,9 @@ export interface PersonalInfo {
 
     /** Profile image URL */
     avatarUrl?: string;
+
+    /** Alternate titles for typewriter effect */
+    typingTitles?: string[];
 }
 
 // ============================================================================

@@ -3,6 +3,8 @@
 import { personalInfo } from "@/constants";
 import { motion } from "framer-motion";
 import { useUIStore } from "@/store/useUIStore";
+import { useTypewriter } from "@/hooks/useTypewriter";
+import { SocialLinks } from "@/components/features/SocialLinks";
 
 /**
  * Hero Section Component
@@ -16,6 +18,12 @@ import { useUIStore } from "@/store/useUIStore";
  */
 export const Hero = () => {
     const isTerminal = useUIStore((s) => s.isTerminal);
+    const displayText = useTypewriter({
+        words: personalInfo.typingTitles || [personalInfo.name],
+        typingSpeed: 100,
+        deletingSpeed: 50,
+        pauseDuration: 2000,
+    });
 
     return (
         <section
@@ -61,10 +69,9 @@ export const Hero = () => {
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
-                            className={`text-5xl md:text-6xl lg:text-7xl font-bold text-foreground ${isTerminal ? "terminal-cursor" : ""
-                                }`}
+                            className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground typewriter-cursor"
                         >
-                            {personalInfo.name}
+                            {displayText}
                         </motion.h1>
 
                         <motion.h2
@@ -92,6 +99,7 @@ export const Hero = () => {
                             >
                                 {isTerminal ? "[View Projects]" : "View Projects"}
                             </a>
+                            <SocialLinks />
                         </motion.div>
                     </div>
 
