@@ -56,6 +56,23 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
+            <head>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                            (function() {
+                                try {
+                                    const stored = localStorage.getItem('portfolio-theme');
+                                    const theme = stored ? JSON.parse(stored).state.isTerminal : false;
+                                    document.documentElement.setAttribute('data-theme', theme ? 'terminal' : 'rich');
+                                } catch (e) {
+                                    document.documentElement.setAttribute('data-theme', 'rich');
+                                }
+                            })();
+                        `,
+                    }}
+                />
+            </head>
             <body
                 className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
             >

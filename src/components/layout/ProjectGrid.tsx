@@ -3,6 +3,7 @@
 import { projects, getFeaturedProjects } from "@/constants";
 import { ProjectCard } from "@/components/features/ProjectCard";
 import { motion } from "framer-motion";
+import { useUIStore } from "@/store/useUIStore";
 
 export interface ProjectGridProps {
     /**
@@ -36,6 +37,7 @@ export const ProjectGrid = ({
     limit,
     onProjectClick,
 }: ProjectGridProps) => {
+    const isTerminal = useUIStore((s) => s.isTerminal);
     const displayProjects = featuredOnly
         ? getFeaturedProjects()
         : projects;
@@ -64,8 +66,9 @@ export const ProjectGrid = ({
                 transition={{ duration: 0.5 }}
                 className="mb-12 text-center"
             >
-                <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-                    {featuredOnly ? "Featured Projects" : "All Projects"}
+                <h2 className={`text-4xl md:text-5xl font-bold mb-4 ${isTerminal ? "text-accent font-mono" : "text-foreground"
+                    }`}>
+                    {isTerminal ? "> " : ""}{featuredOnly ? "Featured Projects" : "All Projects"}
                 </h2>
                 <p className="text-lg text-foreground-secondary max-w-2xl mx-auto">
                     {featuredOnly

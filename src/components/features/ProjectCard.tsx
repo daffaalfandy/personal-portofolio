@@ -2,9 +2,9 @@
 
 import { Project } from "@/types/domain";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import { useUIStore } from "@/store/useUIStore";
 
 /**
  * ProjectCard Variants
@@ -48,28 +48,7 @@ export interface ProjectCardProps extends VariantProps<typeof cardVariants> {
  * - Theme-aware styling
  */
 export const ProjectCard = ({ project, variant, size, onClick }: ProjectCardProps) => {
-    const [isTerminal, setIsTerminal] = useState(false);
-
-    useEffect(() => {
-        const theme = document.documentElement.getAttribute("data-theme");
-        setIsTerminal(theme === "terminal");
-
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === "data-theme") {
-                    const newTheme = document.documentElement.getAttribute("data-theme");
-                    setIsTerminal(newTheme === "terminal");
-                }
-            });
-        });
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["data-theme"],
-        });
-
-        return () => observer.disconnect();
-    }, []);
+    const isTerminal = useUIStore((s) => s.isTerminal);
 
     const thumbnail = project.thumbnail || project.images[0];
 

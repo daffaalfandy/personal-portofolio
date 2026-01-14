@@ -4,7 +4,7 @@ import { useUIStore } from "@/store/useUIStore";
 import { getProjectById } from "@/constants/projects";
 import { useKeyPress } from "@/hooks/useKeyPress";
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ImageGallery } from "./ImageGallery";
 
 /**
@@ -23,32 +23,10 @@ export const ProjectModal = () => {
     const isModalOpen = useUIStore((s) => s.isModalOpen);
     const activeProjectId = useUIStore((s) => s.activeProjectId);
     const closeProject = useUIStore((s) => s.closeProject);
+    const isTerminal = useUIStore((s) => s.isTerminal);
 
-    const [isTerminal, setIsTerminal] = useState(false);
     const modalRef = useRef<HTMLDivElement>(null);
     const previousFocusRef = useRef<HTMLElement | null>(null);
-
-    // Theme detection
-    useEffect(() => {
-        const theme = document.documentElement.getAttribute("data-theme");
-        setIsTerminal(theme === "terminal");
-
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === "data-theme") {
-                    const newTheme = document.documentElement.getAttribute("data-theme");
-                    setIsTerminal(newTheme === "terminal");
-                }
-            });
-        });
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["data-theme"],
-        });
-
-        return () => observer.disconnect();
-    }, []);
 
     // Focus management and body scroll lock
     useEffect(() => {

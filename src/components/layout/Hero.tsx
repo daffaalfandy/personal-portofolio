@@ -2,7 +2,7 @@
 
 import { personalInfo } from "@/constants";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useUIStore } from "@/store/useUIStore";
 
 /**
  * Hero Section Component
@@ -15,30 +15,7 @@ import { useEffect, useState } from "react";
  * - Fully theme-aware (Rich/Terminal modes)
  */
 export const Hero = () => {
-    const [isTerminal, setIsTerminal] = useState(false);
-
-    useEffect(() => {
-        // Detect theme on mount
-        const theme = document.documentElement.getAttribute("data-theme");
-        setIsTerminal(theme === "terminal");
-
-        // Listen for theme changes
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === "data-theme") {
-                    const newTheme = document.documentElement.getAttribute("data-theme");
-                    setIsTerminal(newTheme === "terminal");
-                }
-            });
-        });
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["data-theme"],
-        });
-
-        return () => observer.disconnect();
-    }, []);
+    const isTerminal = useUIStore((s) => s.isTerminal);
 
     return (
         <section
@@ -109,8 +86,8 @@ export const Hero = () => {
                             <a
                                 href="#projects"
                                 className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${isTerminal
-                                        ? "border border-accent text-accent hover:bg-accent hover:text-background"
-                                        : "bg-accent text-background hover:shadow-glow"
+                                    ? "border border-accent text-accent hover:bg-accent hover:text-background"
+                                    : "bg-accent text-background hover:shadow-glow"
                                     }`}
                             >
                                 {isTerminal ? "[View Projects]" : "View Projects"}

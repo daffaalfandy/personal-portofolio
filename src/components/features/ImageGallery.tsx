@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSwipeable } from "react-swipeable";
 import Image from "next/image";
+import { useUIStore } from "@/store/useUIStore";
 
 interface ImageGalleryProps {
     images: string[];
@@ -21,31 +22,9 @@ interface ImageGalleryProps {
  */
 export const ImageGallery = ({ images }: ImageGalleryProps) => {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isTerminal, setIsTerminal] = useState(false);
+    const isTerminal = useUIStore((s) => s.isTerminal);
     const [imageError, setImageError] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
-
-    // Theme detection
-    useEffect(() => {
-        const theme = document.documentElement.getAttribute("data-theme");
-        setIsTerminal(theme === "terminal");
-
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === "data-theme") {
-                    const newTheme = document.documentElement.getAttribute("data-theme");
-                    setIsTerminal(newTheme === "terminal");
-                }
-            });
-        });
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["data-theme"],
-        });
-
-        return () => observer.disconnect();
-    }, []);
 
     // Reset loading state when image changes
     useEffect(() => {
@@ -151,8 +130,8 @@ export const ImageGallery = ({ images }: ImageGalleryProps) => {
                         disabled={isFirstImage}
                         aria-label="Previous image"
                         className={`px-4 py-2 rounded-lg font-medium transition-all ${isTerminal
-                                ? "border border-accent text-accent disabled:border-foreground-tertiary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary"
-                                : "bg-accent/20 text-accent disabled:bg-background-secondary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background"
+                            ? "border border-accent text-accent disabled:border-foreground-tertiary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary"
+                            : "bg-accent/20 text-accent disabled:bg-background-secondary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background"
                             }`}
                     >
                         {isTerminal ? "[ ← PREV ]" : "← Previous"}
@@ -175,8 +154,8 @@ export const ImageGallery = ({ images }: ImageGalleryProps) => {
                         disabled={isLastImage}
                         aria-label="Next image"
                         className={`px-4 py-2 rounded-lg font-medium transition-all ${isTerminal
-                                ? "border border-accent text-accent disabled:border-foreground-tertiary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary"
-                                : "bg-accent/20 text-accent disabled:bg-background-secondary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background"
+                            ? "border border-accent text-accent disabled:border-foreground-tertiary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background disabled:hover:bg-transparent disabled:hover:text-foreground-tertiary"
+                            : "bg-accent/20 text-accent disabled:bg-background-secondary disabled:text-foreground-tertiary disabled:cursor-not-allowed hover:bg-accent hover:text-background"
                             }`}
                     >
                         {isTerminal ? "[ NEXT → ]" : "Next →"}
