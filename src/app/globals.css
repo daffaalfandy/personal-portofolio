@@ -2,34 +2,326 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Rich Mode (Default) */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #1a1a1a;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
-  --accent-color: #3b82f6;
-  --border-color: rgba(255, 255, 255, 0.1);
-  
-  /* Typography */
-  --font-primary: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-}
+/* ============================================================================
+   DESIGN TOKENS - CSS VARIABLES
+   ============================================================================
+   
+   This system supports dual-mode theming:
+   - Default (data-theme="rich"): Glassmorphism, vibrant colors
+   - Terminal (data-theme="terminal"): Monospace, green accents
+   
+   All components MUST use these variables via Tailwind utilities.
+   Never hardcode colors directly.
+============================================================================ */
 
-[data-mode="terminal"] {
-  /* Terminal Mode */
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
-  --text-primary: #00ff00;
-  --text-secondary: #00aa00;
-  --accent-color: #00ff00;
-  --border-color: #00ff00;
-  
-  --font-primary: "JetBrains Mono", monospace;
-}
+@layer base {
+  :root {
+    /* Default theme is "Rich Mode" */
+    --theme-mode: "rich";
 
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-primary);
+    /* ========================================================================
+       TYPOGRAPHY
+    ======================================================================== */
+
+    --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+
+    /* Font Sizes (Fluid Typography) */
+    --text-xs: 0.75rem;
+    /* 12px */
+    --text-sm: 0.875rem;
+    /* 14px */
+    --text-base: 1rem;
+    /* 16px */
+    --text-lg: 1.125rem;
+    /* 18px */
+    --text-xl: 1.25rem;
+    /* 20px */
+    --text-2xl: 1.5rem;
+    /* 24px */
+    --text-3xl: 1.875rem;
+    /* 30px */
+    --text-4xl: 2.25rem;
+    /* 36px */
+    --text-5xl: 3rem;
+    /* 48px */
+
+    /* ========================================================================
+       COLORS - RICH MODE (Default)
+    ======================================================================== */
+
+    /* Background Colors */
+    --bg-primary: #0A0A0A;
+    /* Deep Graphite */
+    --bg-secondary: #1A1A1A;
+    /* Slightly lighter */
+    --bg-tertiary: #2A2A2A;
+    /* Card backgrounds */
+    --bg-glass: rgba(255, 255, 255, 0.05);
+    /* Glassmorphism overlay */
+
+    /* Text Colors */
+    --text-primary: #FFFFFF;
+    /* Primary text */
+    --text-secondary: #B0B0B0;
+    /* Secondary text */
+    --text-tertiary: #808080;
+    /* Muted text */
+    --text-inverse: #0A0A0A;
+    /* Text on light backgrounds */
+
+    /* Accent Colors */
+    --accent-primary: #3B82F6;
+    /* Electric Blue */
+    --accent-secondary: #8B5CF6;
+    /* Purple */
+    --accent-gradient: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+
+    /* Border Colors */
+    --border-primary: rgba(255, 255, 255, 0.1);
+    --border-secondary: rgba(255, 255, 255, 0.05);
+    --border-accent: #3B82F6;
+
+    /* State Colors */
+    --color-success: #10B981;
+    /* Green */
+    --color-warning: #F59E0B;
+    /* Amber */
+    --color-error: #EF4444;
+    /* Red */
+    --color-info: #3B82F6;
+    /* Blue */
+
+    /* ========================================================================
+       SPACING & LAYOUT
+    ======================================================================== */
+
+    --spacing-xs: 0.25rem;
+    /* 4px */
+    --spacing-sm: 0.5rem;
+    /* 8px */
+    --spacing-md: 1rem;
+    /* 16px */
+    --spacing-lg: 1.5rem;
+    /* 24px */
+    --spacing-xl: 2rem;
+    /* 32px */
+    --spacing-2xl: 3rem;
+    /* 48px */
+    --spacing-3xl: 4rem;
+    /* 64px */
+
+    /* Container Widths */
+    --container-sm: 640px;
+    --container-md: 768px;
+    --container-lg: 1024px;
+    --container-xl: 1280px;
+    --container-2xl: 1536px;
+
+    /* ========================================================================
+       EFFECTS
+    ======================================================================== */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+
+    /* Blur Effects (Glassmorphism) */
+    --blur-sm: 4px;
+    --blur-md: 8px;
+    --blur-lg: 16px;
+    --blur-xl: 24px;
+
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    /* 4px */
+    --radius-md: 0.5rem;
+    /* 8px */
+    --radius-lg: 0.75rem;
+    /* 12px */
+    --radius-xl: 1rem;
+    /* 16px */
+    --radius-2xl: 1.5rem;
+    /* 24px */
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Z-Index Layers */
+    --z-base: 0;
+    --z-dropdown: 1000;
+    --z-sticky: 1100;
+    --z-modal: 1200;
+    --z-popover: 1300;
+    --z-tooltip: 1400;
+  }
+
+  /* ========================================================================
+     TERMINAL MODE THEME
+  ======================================================================== */
+
+  [data-theme="terminal"] {
+    --theme-mode: "terminal";
+
+    /* Typography */
+    --font-primary: var(--font-mono);
+
+    /* Background Colors */
+    --bg-primary: #000000;
+    /* Pure Black */
+    --bg-secondary: #0A0A0A;
+    /* Slightly lighter */
+    --bg-tertiary: #1A1A1A;
+    /* Card backgrounds */
+    --bg-glass: rgba(0, 255, 0, 0.02);
+    /* Subtle green tint */
+
+    /* Text Colors */
+    --text-primary: #00FF00;
+    /* Matrix Green */
+    --text-secondary: #00CC00;
+    /* Dimmer green */
+    --text-tertiary: #009900;
+    /* Muted green */
+    --text-inverse: #000000;
+    /* Black text */
+
+    /* Accent Colors */
+    --accent-primary: #00FF00;
+    /* Green */
+    --accent-secondary: #00FFFF;
+    /* Cyan */
+    --accent-gradient: linear-gradient(135deg, #00FF00 0%, #00FFFF 100%);
+
+    /* Border Colors */
+    --border-primary: #00FF00;
+    --border-secondary: rgba(0, 255, 0, 0.3);
+    --border-accent: #00FF00;
+
+    /* State Colors */
+    --color-success: #00FF00;
+    --color-warning: #FFFF00;
+    /* Yellow */
+    --color-error: #FF0000;
+    /* Red */
+    --color-info: #00FFFF;
+    /* Cyan */
+
+    /* Effects */
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
+    --shadow-glow: 0 0 10px rgba(0, 255, 0, 0.5);
+
+    /* Disable blur in Terminal mode */
+    --blur-sm: 0px;
+    --blur-md: 0px;
+    --blur-lg: 0px;
+    --blur-xl: 0px;
+  }
+
+  /* ========================================================================
+     BASE STYLES
+  ======================================================================== */
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-primary);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ========================================================================
+     CUSTOM UTILITY CLASSES
+  ======================================================================== */
+
+  /* Glassmorphism Effect (Rich Mode Only) */
+  .glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(var(--blur-md));
+    -webkit-backdrop-filter: blur(var(--blur-md));
+    border: 1px solid var(--border-primary);
+  }
+
+  /* Gradient Text */
+  .text-gradient {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow Effect */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Terminal Cursor Animation */
+  .terminal-cursor::after {
+    content: "▋";
+    animation: blink 1s step-end infinite;
+    color: var(--accent-primary);
+  }
+
+  @keyframes blink {
+
+    0%,
+    50% {
+      opacity: 1;
+    }
+
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Scanline Effect (Terminal Mode) */
+  [data-theme="terminal"] .scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-theme="terminal"] .scanlines::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+        transparent 50%,
+        rgba(0, 255, 0, 0.05) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: var(--z-base);
+  }
+
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

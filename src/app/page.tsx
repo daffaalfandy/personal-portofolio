@@ -1,14 +1,22 @@
 export default function Home() {
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center p-24">
-            <div className="text-center">
-                <h1 className="text-4xl font-bold mb-4">
-                    Welcome to Daffaalfandy Portfolio
-                </h1>
-                <p className="text-lg text-gray-600">
-                    Project initialized successfully. Ready for development.
-                </p>
+        <div className="min-h-screen bg-background text-foreground p-8">
+            <h1 className="text-4xl font-bold text-gradient mb-4">
+                Design System Test
+            </h1>
+
+            <div className="glass p-6 rounded-lg mb-4">
+                <p className="text-lg">Glassmorphism Card (Rich Mode)</p>
             </div>
-        </main>
+
+            <div className="bg-background-secondary border border-border p-6 rounded-lg mb-4">
+                <p className="text-foreground-secondary">Secondary Background</p>
+            </div>
+
+            <button className="mt-4 px-4 py-2 bg-accent text-background rounded-md hover:shadow-glow transition">
+                Accent Button
+            </button>
+        </div>
     );
 }
+
