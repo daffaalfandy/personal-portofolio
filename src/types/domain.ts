@@ -202,6 +202,9 @@ export interface PersonalInfo {
 
     /** Alternate titles for typewriter effect */
     typingTitles?: string[];
+
+    /** Current location/domicile */
+    location?: string;
 }
 
 // ============================================================================

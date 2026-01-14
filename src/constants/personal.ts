@@ -11,7 +11,7 @@ export const personalInfo: PersonalInfo = {
   introduction: `
   Dedicated Software Engineer with expertise in PHP, Golang, Python, and JavaScript. Proven ability to deliver optimized and scalable solutions, including efficient REST APIs, AI-powered applications, and system performance enhancements. Reduced the Run Payroll process duration by up to 50%. Experienced in cross-functional collaboration, TDD, Clean Architecture, and AWS services. Recent experience building AI-powered applications using AWS Bedrock and RAG.
   `.trim(),
-  email: "daffaalfandy@gmail.com",
+  email: "me@daffaalfandy.dev",
   avatarUrl: "/images/profile-picture.png",
   typingTitles: [
     "Daffa Alfandy",
@@ -19,4 +19,5 @@ export const personalInfo: PersonalInfo = {
     "A Full-Stack Developer",
     "A Problem Solver"
   ],
+  location: "Yogyakarta, Indonesia",
 };

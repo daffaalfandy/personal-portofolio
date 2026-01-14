@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useUIStore } from "@/store/useUIStore";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { SocialLinks } from "@/components/features/SocialLinks";
+import { MapPin } from "lucide-react";
 
 /**
  * Hero Section Component
@@ -82,6 +83,25 @@ export const Hero = () => {
                         >
                             {isTerminal ? `> ${personalInfo.title}` : personalInfo.title}
                         </motion.h2>
+
+                        {/* Location / Domicile */}
+                        {personalInfo.location && (
+                            <motion.div
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.6, delay: 0.35 }}
+                                className={`flex items-center gap-2 text-lg ${isTerminal ? "text-accent-secondary font-mono" : "text-foreground-secondary"}`}
+                            >
+                                {isTerminal ? (
+                                    <span>@ {personalInfo.location}</span>
+                                ) : (
+                                    <>
+                                        <MapPin className="w-5 h-5 text-accent" />
+                                        <span>{personalInfo.location}</span>
+                                    </>
+                                )}
+                            </motion.div>
+                        )}
 
                         {/* CTA Buttons */}
                         <motion.div
