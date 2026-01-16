@@ -14,6 +14,11 @@ interface UIState {
     closeProject: () => void;
     toggleTheme: () => void;
     setTheme: (isTerminal: boolean) => void;
+
+    // Resume Modal Actions
+    isResumeModalOpen: boolean;
+    openResumeModal: () => void;
+    closeResumeModal: () => void;
 }
 
 export const useUIStore = create<UIState>()(
@@ -52,6 +57,11 @@ export const useUIStore = create<UIState>()(
                 }
                 return { isTerminal };
             }),
+
+            // Resume Modal state
+            isResumeModalOpen: false,
+            openResumeModal: () => set({ isResumeModalOpen: true }),
+            closeResumeModal: () => set({ isResumeModalOpen: false }),
         }),
         {
             name: 'portfolio-theme',

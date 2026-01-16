@@ -119,6 +119,24 @@ export const Hero = () => {
                             >
                                 {isTerminal ? "[View Projects]" : "View Projects"}
                             </a>
+                            <a
+                                href="/about"
+                                className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${isTerminal
+                                    ? "border border-accent-secondary text-accent-secondary hover:bg-accent-secondary hover:text-background"
+                                    : "bg-background/50 backdrop-blur-sm border border-border hover:bg-background/80"
+                                    }`}
+                            >
+                                {isTerminal ? "[About Me]" : "About Me"}
+                            </a>
+                            <button
+                                onClick={() => useUIStore.getState().openResumeModal()}
+                                className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${isTerminal
+                                    ? "border border-accent-secondary text-accent-secondary hover:bg-accent-secondary hover:text-background"
+                                    : "bg-background/50 backdrop-blur-sm border border-border hover:bg-background/80"
+                                    }`}
+                            >
+                                {isTerminal ? "[Request Resume]" : "Request Resume"}
+                            </button>
                             <SocialLinks />
                         </motion.div>
                     </div>
@@ -139,26 +157,16 @@ export const Hero = () => {
                                 {personalInfo.introduction}
                             </p>
                         </div>
-
-                        {personalInfo.avatarUrl && !isTerminal && (
-                            <div className="mt-6">
-                                <img
-                                    src={personalInfo.avatarUrl}
-                                    alt={personalInfo.name}
-                                    className="w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-accent shadow-glow object-cover object-top"
-                                />
-                            </div>
-                        )}
                     </motion.div>
                 </motion.div>
             </div>
 
-            {/* Scroll Indicator */}
+            {/* Scroll Indicator - Hidden on mobile to prevent overlap */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2"
+                className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
             >
                 <a
                     href="#projects"

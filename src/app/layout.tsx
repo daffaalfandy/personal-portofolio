@@ -25,22 +25,22 @@ const jetbrainsMono = JetBrains_Mono({
 ============================================================================ */
 
 export const metadata: Metadata = {
-    title: "Daffaalfandy - Senior Full-Stack Engineer",
+    title: "Daffa Alfandy - Senior Full-Stack Engineer",
     description: "High-performance portfolio showcasing engineering excellence and modern web development.",
     keywords: ["portfolio", "web development", "Next.js", "TypeScript", "full-stack"],
-    authors: [{ name: "Daffaalfandy" }],
-    creator: "Daffaalfandy",
+    authors: [{ name: "Daffa Alfandy" }],
+    creator: "Daffa Alfandy",
     openGraph: {
         type: "website",
         locale: "en_US",
-        url: "https://daffaalfandy.com",
-        title: "Daffaalfandy - Senior Full-Stack Engineer",
+        url: "https://daffaalfandy.dev",
+        title: "Daffa Alfandy - Senior Full-Stack Engineer",
         description: "High-performance portfolio showcasing engineering excellence.",
-        siteName: "Daffaalfandy Portfolio",
+        siteName: "Daffa Alfandy Portfolio",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Daffaalfandy - Senior Full-Stack Engineer",
+        title: "Daffa Alfandy - Senior Full-Stack Engineer",
         description: "High-performance portfolio showcasing engineering excellence.",
     },
 };

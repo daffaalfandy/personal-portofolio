@@ -8,6 +8,7 @@ import { SkillsSection } from "@/components/layout/SkillsSection";
 import { ProjectModal } from "@/components/features/ProjectModal";
 import { ThemeToggle } from "@/components/features/ThemeToggle";
 import { PerformanceHUD } from "@/components/features/PerformanceHUD";
+import { ResumeRequestModal } from "@/components/features/ResumeRequestModal";
 import { useProjectModal } from "@/hooks/useProjectModal";
 import { useUIStore } from "@/store/useUIStore";
 
@@ -47,6 +48,9 @@ export default function Home() {
 
             {/* Project Modal (Epic 2) */}
             <ProjectModal />
+
+            {/* Resume Request Modal (Epic 6) */}
+            <ResumeRequestModal />
 
             {/* URL Sync (wrapped in Suspense) */}
             <Suspense fallback={null}>

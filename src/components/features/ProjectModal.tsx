@@ -243,8 +243,8 @@ export const ProjectModal = () => {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${isTerminal
-                                            ? "border border-accent text-accent hover:bg-accent hover:text-background"
-                                            : "bg-accent text-background hover:shadow-glow"
+                                            ? "border border-accent-secondary text-accent-secondary hover:bg-accent-secondary hover:text-background"
+                                            : "bg-white/5 border border-white/10 text-foreground hover:bg-white/10"
                                             }`}
                                     >
                                         {isTerminal ? "[View Live]" : "View Live →"}
@@ -257,7 +257,7 @@ export const ProjectModal = () => {
                                         rel="noopener noreferrer"
                                         className={`px-6 py-3 rounded-lg font-medium transition-all duration-300 ${isTerminal
                                             ? "border border-accent text-accent hover:bg-accent hover:text-background"
-                                            : "border border-border-accent text-accent hover:bg-accent/10"
+                                            : "bg-white/5 border border-white/10 text-foreground hover:bg-white/10"
                                             }`}
                                     >
                                         {isTerminal ? "[View Code]" : "View Code →"}
