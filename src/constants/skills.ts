@@ -43,6 +43,13 @@ export const skills: Skill[] = [
         icon: "tailwind",
         order: 5,
     },
+    {
+        name: "Livewire",
+        category: "frontend",
+        level: 5,
+        icon: "livewire",
+        order: 6,
+    },
 
     // Backend
     {

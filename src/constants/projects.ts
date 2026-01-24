@@ -9,6 +9,68 @@ import { Project } from "@/types/domain";
  */
 export const projects: Project[] = [
     {
+        id: "rhizome-core",
+        title: "Rhizome Core",
+        shortDescription: "Comprehensive agricultural management system for large-scale farming and plantations.",
+        fullDescription: `
+# Rhizome Core
+
+**Comprehensive Agricultural Management System**
+
+Rhizome Core is designed to streamline operations for large-scale farming and plantation businesses. It provides a robust set of tools for managing harvest data, worker compensation, inventory tracking, and financial reporting.
+
+## 🌟 Key Features
+
+### 🚜 Harvest & Operations
+- **Season Management**: Organize operations into seasons with locking support to finalize financial data.
+- **Harvest History**: Detailed tracking of harvest trips, tonnage, locations, and worker allocations.
+- **Reconciliation**: Automated wizard-based process to verify tickets and harvest data.
+
+### 💰 Finance & Billing
+- **Real-time P&L Dashboard**: Live summary of revenue, wages, HPP (Operational Costs + Inventory Usage), and net profit.
+- **Invoice Management**: Generate invoices based on tonnage and rates per block/site.
+- **Worker Earnings**: Automated wage calculation based on roles and project rates with detailed payslips.
+
+### 📦 Inventory & Assets
+- **Stock Tracking**: Real-time monitoring with batch-based tracking.
+- **Transaction Logs**: Detailed history for purchases (stock-in) and usage (stock-out).
+- **Asset Management**: Track machinery, vehicles, and tools used in daily operations.
+
+### 📋 Document Generation
+- **Professional PDFs**: High-quality PDFs for Invoices, Surat Jalan (Delivery Notes), and Payslips.
+- **Dot-Matrix Friendly**: Optimized layouts specifically designed for efficient printing on dot-matrix printers.
+
+## 🛠 Technology Stack
+
+- **Backend**: [Laravel 12.x](https://laravel.com)
+- **Frontend**: [Livewire 4.x](https://livewire.laravel.com), [Flux UI](https://fluxui.dev)
+- **Styling**: [Tailwind CSS 4.x](https://tailwindcss.com)
+- **PDF Core**: [Dompdf](https://github.com/barryvdh/laravel-dompdf)
+- **Build Tool**: [Vite](https://vitejs.dev)
+        `,
+        techStack: [
+            "Laravel",
+            "Livewire",
+            "Flux UI",
+            "Tailwind CSS",
+            "Dompdf",
+            "Vite",
+            "PHP",
+            "MySQL",
+        ],
+        images: [
+            "/images/rhizome-core/1.png",
+            "/images/rhizome-core/2.png",
+            "/images/rhizome-core/3.png",
+            "/images/rhizome-core/4.png",
+            "/images/rhizome-core/5.png",
+        ],
+        date: "2026-01-24",
+        featured: true,
+        category: "web-app",
+        order: 1,
+    },
+    {
         id: "dcr-be",
         title: "DCR (Data Change Request) Backend",
         shortDescription: "Centralized Data Change Request Backend for all departments.",
@@ -66,7 +128,7 @@ Deploying this system transformed the department's workflow:
         date: "2026-01-09",
         featured: true,
         category: "tool",
-        order: 1,
+        order: 2,
     },
     {
         id: "judo-command-center",
@@ -111,7 +173,7 @@ A powerful, offline-first desktop application designed to streamline athlete reg
         date: "2026-01-09",
         featured: true,
         category: "tool",
-        order: 2,
+        order: 3,
         repoUrl: "https://github.com/daffaalfandy/athletes-management-system",
     },
     {
@@ -158,7 +220,7 @@ A real-time e-voting system for RT Chairman elections with remote control capabi
         date: "2026-01-11",
         featured: true,
         category: "web-app",
-        order: 3,
+        order: 4,
     }
     // Add more projects here as needed
 ];
