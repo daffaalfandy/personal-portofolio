@@ -9,12 +9,20 @@ export interface CareerEvent {
 
 export const careerTimeline: CareerEvent[] = [
     {
+        id: "job-0",
+        role: "Full-stack Software Developer (Uninote)",
+        company: "PT. Hama Smart Solution",
+        date: "Apr 2026 - Present",
+        description: "Building Uninote, an automated meeting-recorder bot for Google Meet and Zoom. Led Gitflow adoption across three repos, implemented feature flags for safer rollout, and leading the Salesforce CRM integration.",
+        skills: ["React", "TypeScript", "Feature Flags", "Gitflow", "Salesforce"]
+    },
+    {
         id: "job-1",
         role: "Full-stack Software Developer (Japan Project)",
         company: "PT. Hama Smart Solution",
-        date: "Oct 2025 - Present",
-        description: "Developed an AI-powered motorcycle touring companion using React, Django, and AWS Bedrock. Built conversational AI route creation and implemented real-time GPS tracking features.",
-        skills: ["React", "Django", "AWS Bedrock", "Clean Architecture"]
+        date: "Oct 2025 - Mar 2026",
+        description: "Developed Honda AI Navi POC, an AI-powered motorcycle touring companion using React/TypeScript, Django REST Framework, and AWS (DynamoDB, Lambda, Cognito). Implemented Clean Architecture with 80%+ test coverage.",
+        skills: ["React", "TypeScript", "Django", "AWS", "Clean Architecture", "DDD"]
     },
     {
         id: "job-2",

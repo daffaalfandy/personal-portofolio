@@ -9,7 +9,7 @@ export const personalInfo: PersonalInfo = {
   name: "Daffa Alfandy",
   title: "Full-Stack Developer & Software Engineer",
   introduction: `
-  Dedicated Software Engineer with expertise in PHP, Golang, Python, and JavaScript. Proven ability to deliver optimized and scalable solutions, including efficient REST APIs, AI-powered applications, and system performance enhancements. Reduced the Run Payroll process duration by up to 50%. Experienced in cross-functional collaboration, TDD, Clean Architecture, and AWS services. Recent experience building AI-powered applications using AWS Bedrock and RAG.
+  Software Engineer with 5+ years of experience building scalable backend systems and full-stack applications in PHP, Golang, Python, and TypeScript. Proven track record delivering efficient REST APIs, optimizing system performance (reduced Run Payroll processing time by up to 50%), and leading engineering process improvements. Skilled in Clean Architecture, TDD, CI/CD, feature flags, and leveraging LLM APIs to ship features faster.
   `.trim(),
   email: "me@daffaalfandy.dev",
   avatarUrl: "/images/profile-picture.png",

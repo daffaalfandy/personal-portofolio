@@ -7,6 +7,29 @@ import { Skill } from "@/types/domain";
  * Based on Resume.
  */
 export const skills: Skill[] = [
+    // AI & ML
+    {
+        name: "LLM API Integration",
+        category: "ai-ml",
+        level: 5,
+        icon: "cpu",
+        order: 1,
+    },
+    {
+        name: "Prompt Engineering",
+        category: "ai-ml",
+        level: 4,
+        icon: "message-square",
+        order: 2,
+    },
+    {
+        name: "AI-assisted Development",
+        category: "ai-ml",
+        level: 5,
+        icon: "zap",
+        order: 3,
+    },
+
     // Frontend
     {
         name: "React",
@@ -174,6 +197,20 @@ export const skills: Skill[] = [
         level: 5,
         icon: "users",
         order: 3,
+    },
+    {
+        name: "Domain-Driven Design",
+        category: "other",
+        level: 4,
+        icon: "layers",
+        order: 4,
+    },
+    {
+        name: "Feature Flags",
+        category: "other",
+        level: 4,
+        icon: "flag",
+        order: 5,
     },
 ];
 
