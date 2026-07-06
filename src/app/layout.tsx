@@ -1,54 +1,45 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-/* ============================================================================
-   FONT CONFIGURATION
-============================================================================ */
-
-const inter = Inter({
-    subsets: ["latin"],
-    variable: "--font-primary",
-    display: "swap",
-    weight: ["300", "400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-    subsets: ["latin"],
-    variable: "--font-mono",
-    display: "swap",
-    weight: ["400", "500", "600", "700"],
-});
 
 /* ============================================================================
    METADATA
 ============================================================================ */
-
 export const metadata: Metadata = {
-    title: "Daffa Alfandy - Senior Full-Stack Engineer",
-    description: "High-performance portfolio showcasing engineering excellence and modern web development.",
-    keywords: ["portfolio", "web development", "Next.js", "TypeScript", "full-stack"],
-    authors: [{ name: "Daffa Alfandy" }],
-    creator: "Daffa Alfandy",
+    metadataBase: new URL("https://daffaalfandy.dev"),
+    title: "Daffa Alfandy — Software Engineer",
+    description:
+        "Muhammad Daffa Alfandy — a full-stack engineer with 5+ years building scalable backends and full-stack apps in Go, PHP, Python & TypeScript.",
+    keywords: [
+        "portfolio",
+        "software engineer",
+        "backend",
+        "full-stack",
+        "Go",
+        "Next.js",
+        "TypeScript",
+    ],
+    authors: [{ name: "Muhammad Daffa Alfandy Prasetyo" }],
+    creator: "Muhammad Daffa Alfandy Prasetyo",
     openGraph: {
         type: "website",
         locale: "en_US",
         url: "https://daffaalfandy.dev",
-        title: "Daffa Alfandy - Senior Full-Stack Engineer",
-        description: "High-performance portfolio showcasing engineering excellence.",
-        siteName: "Daffa Alfandy Portfolio",
+        title: "Daffa Alfandy — Software Engineer",
+        description:
+            "Full-stack engineer building scalable backends and full-stack apps in Go, PHP, Python & TypeScript.",
+        siteName: "Daffa Alfandy",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Daffa Alfandy - Senior Full-Stack Engineer",
-        description: "High-performance portfolio showcasing engineering excellence.",
+        title: "Daffa Alfandy — Software Engineer",
+        description:
+            "Full-stack engineer building scalable backends and full-stack apps.",
     },
 };
 
 /* ============================================================================
    ROOT LAYOUT
 ============================================================================ */
-
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -57,28 +48,19 @@ export default function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <head>
+                <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+                <link
+                    href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap"
+                    rel="stylesheet"
+                />
+                {/* Apply saved theme before paint to avoid a flash. Default is light. */}
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `
-                            (function() {
-                                try {
-                                    const stored = localStorage.getItem('portfolio-theme');
-                                    const theme = stored ? JSON.parse(stored).state.isTerminal : false;
-                                    document.documentElement.setAttribute('data-theme', theme ? 'terminal' : 'rich');
-                                } catch (e) {
-                                    document.documentElement.setAttribute('data-theme', 'rich');
-                                }
-                            })();
-                        `,
+                        __html: `(function(){try{var t=localStorage.getItem('daffa-theme')||'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`,
                     }}
                 />
             </head>
-            <body
-                className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
-            >
-                {children}
-            </body>
+            <body>{children}</body>
         </html>
     );
 }
-
