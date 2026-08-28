@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
     EMAIL,
     SOCIAL,
@@ -12,6 +12,279 @@ import {
 } from "@/constants/portfolio";
 
 const SHOW_METRICS = true;
+
+/* Work carousel: native scroll-snap track, arrows + dots drive one page per
+   click. Page size follows the CSS breakpoints (3-up / 2-up / 1-up), so it is
+   measured from the DOM rather than hard-coded. */
+function WorkCarousel() {
+    const trackRef = useRef<HTMLDivElement>(null);
+    const [pages, setPages] = useState(1);
+    const [active, setActive] = useState(0);
+
+    /* Snap points sit on card boundaries, not on multiples of the track width,
+       so page maths has to come from card geometry, otherwise the final page
+       (whose scrollLeft is clamped to the max) never registers as active. */
+    const metrics = useCallback(() => {
+        const el = trackRef.current;
+        if (!el || !el.clientWidth) return null;
+        const first = el.firstElementChild as HTMLElement | null;
+        if (!first) return null;
+        const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+        const step = first.getBoundingClientRect().width + gap;
+        if (step <= 0) return null;
+        const perView = Math.max(1, Math.round((el.clientWidth + gap) / step));
+        const count = el.childElementCount;
+        return {
+            el,
+            pageStep: perView * step,
+            pages: Math.max(1, Math.ceil(count / perView)),
+            maxScroll: el.scrollWidth - el.clientWidth,
+        };
+    }, []);
+
+    const measure = useCallback(() => {
+        const m = metrics();
+        if (!m) return;
+        setPages(m.pages);
+        setActive(
+            m.el.scrollLeft >= m.maxScroll - 2
+                ? m.pages - 1
+                : Math.min(m.pages - 1, Math.round(m.el.scrollLeft / m.pageStep))
+        );
+    }, [metrics]);
+
+    useEffect(() => {
+        const el = trackRef.current;
+        if (!el) return;
+        measure();
+        let frame = 0;
+        const onScroll = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(measure);
+        };
+        el.addEventListener("scroll", onScroll, { passive: true });
+        /* Observe a card as well as the track: at a breakpoint the cards resize
+           while the track's own width may not, and missing that would leave a
+           stale page count with cards unreachable from the arrows. */
+        const ro = new ResizeObserver(measure);
+        ro.observe(el);
+        if (el.firstElementChild) ro.observe(el.firstElementChild);
+        return () => {
+            cancelAnimationFrame(frame);
+            el.removeEventListener("scroll", onScroll);
+            ro.disconnect();
+        };
+    }, [measure]);
+
+    /* Set active up front rather than waiting for the scroll listener: the
+       listener is rAF-throttled, so a fast second click would otherwise compute
+       its target from a stale page index. */
+    const goTo = (page: number) => {
+        const m = metrics();
+        if (!m) return;
+        const target = Math.max(0, Math.min(page, m.pages - 1));
+        setActive(target);
+        m.el.scrollTo({ left: Math.min(target * m.pageStep, m.maxScroll) });
+    };
+
+    return (
+        <div className="work-carousel" data-reveal>
+            <div
+                ref={trackRef}
+                className="work-track"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Selected work"
+                tabIndex={0}
+            >
+                {PROJECTS.map((p) => (
+                    <article
+                        key={p.name}
+                        className="proj-card"
+                        style={{
+                            background: "var(--surface)",
+                            border: "1px solid var(--line)",
+                            borderRadius: 18,
+                            overflow: "hidden",
+                            display: "flex",
+                            flexDirection: "column",
+                        }}
+                    >
+                        <div
+                            style={{
+                                position: "relative",
+                                aspectRatio: "16 / 10",
+                                overflow: "hidden",
+                                background: "var(--surface-2)",
+                                borderBottom: "1px solid var(--line)",
+                            }}
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                                src={p.img}
+                                alt={p.name}
+                                loading="lazy"
+                                className="proj-img"
+                                style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                    display: "block",
+                                }}
+                            />
+                            {p.featured && (
+                                <span
+                                    style={{
+                                        position: "absolute",
+                                        top: 14,
+                                        left: 14,
+                                        fontWeight: 500,
+                                        fontSize: 10.5,
+                                        letterSpacing: ".08em",
+                                        textTransform: "uppercase",
+                                        background:
+                                            "color-mix(in srgb,var(--bg) 82%,transparent)",
+                                        backdropFilter: "blur(6px)",
+                                        WebkitBackdropFilter: "blur(6px)",
+                                        border: "1px solid var(--line)",
+                                        color: "var(--fg)",
+                                        padding: "6px 11px",
+                                        borderRadius: 999,
+                                    }}
+                                >
+                                    ★ Featured
+                                </span>
+                            )}
+                        </div>
+                        <div
+                            style={{
+                                padding: "22px 22px 24px",
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 12,
+                                flex: 1,
+                            }}
+                        >
+                            <div
+                                style={{ display: "flex", flexDirection: "column", gap: 6 }}
+                            >
+                                <h3
+                                    style={{
+                                        margin: 0,
+                                        fontWeight: 600,
+                                        fontSize: 20,
+                                        letterSpacing: "-.01em",
+                                        ...display,
+                                    }}
+                                >
+                                    {p.name}
+                                </h3>
+                                <p
+                                    style={{
+                                        margin: 0,
+                                        fontSize: 14.5,
+                                        lineHeight: 1.55,
+                                        color: "var(--muted)",
+                                    }}
+                                >
+                                    {p.desc}
+                                </p>
+                            </div>
+                            <div
+                                style={{
+                                    display: "flex",
+                                    flexWrap: "wrap",
+                                    gap: 7,
+                                    marginTop: 2,
+                                }}
+                            >
+                                {p.tags.map((t) => (
+                                    <span
+                                        key={t}
+                                        style={{
+                                            fontSize: 11.5,
+                                            color: "var(--muted)",
+                                            background: "var(--surface-2)",
+                                            border: "1px solid var(--line)",
+                                            borderRadius: 7,
+                                            padding: "5px 9px",
+                                        }}
+                                    >
+                                        {t}
+                                    </span>
+                                ))}
+                            </div>
+                            {p.code && (
+                                <a
+                                    href={p.code}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="link-accent"
+                                    style={{
+                                        marginTop: "auto",
+                                        textDecoration: "none",
+                                        fontSize: 13,
+                                        fontWeight: 500,
+                                        color: "var(--fg)",
+                                        display: "inline-flex",
+                                        alignItems: "center",
+                                        gap: 8,
+                                        paddingTop: 6,
+                                    }}
+                                >
+                                    <span
+                                        style={{
+                                            width: 7,
+                                            height: 7,
+                                            borderRadius: "50%",
+                                            background: "var(--accent)",
+                                        }}
+                                    />
+                                    View code →
+                                </a>
+                            )}
+                        </div>
+                    </article>
+                ))}
+            </div>
+            {pages > 1 && (
+                <div className="work-controls">
+                    <button
+                        type="button"
+                        className="work-arrow"
+                        aria-label="Previous projects"
+                        disabled={active <= 0}
+                        onClick={() => goTo(active - 1)}
+                    >
+                        ←
+                    </button>
+                    <div className="work-dots">
+                        {Array.from({ length: pages }, (_, i) => (
+                            <button
+                                key={i}
+                                type="button"
+                                className="work-dot"
+                                aria-label={`Go to project page ${i + 1} of ${pages}`}
+                                aria-current={i === active}
+                                onClick={() => goTo(i)}
+                            />
+                        ))}
+                    </div>
+                    <button
+                        type="button"
+                        className="work-arrow"
+                        aria-label="Next projects"
+                        disabled={active >= pages - 1}
+                        onClick={() => goTo(active + 1)}
+                    >
+                        →
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+}
+
 
 const display: CSSProperties = { fontFamily: "'Clash Display', sans-serif" };
 
@@ -290,7 +563,7 @@ export default function Home() {
                         <span style={{ color: "var(--fg)", fontWeight: 500 }}>
                             Muhammad Daffa Alfandy
                         </span>{" "}
-                        — a full-stack engineer with 5+ years building scalable backends and
+                        , a full-stack engineer with 5+ years building scalable backends and
                         full-stack apps in Go, PHP, Python &amp; TypeScript. I care about clean
                         architecture, measurable performance, and shipping fast with AI in the
                         loop.
@@ -447,7 +720,7 @@ export default function Home() {
                 >
                     <div data-reveal className="about-grid">
                         <div className="about-sticky">
-                            <Eyebrow>01 — About</Eyebrow>
+                            <Eyebrow>01 / About</Eyebrow>
                             <h2
                                 style={{
                                     margin: "16px 0 0",
@@ -472,7 +745,7 @@ export default function Home() {
                             }}
                         >
                             <p style={{ margin: 0 }}>
-                                My focus is the parts users never see but always feel — REST APIs,
+                                My focus is the parts users never see but always feel: REST APIs,
                                 data models, and the architecture that keeps a product fast as it
                                 grows. At <span style={{ color: "var(--fg)" }}>Mekari</span> I cut
                                 the Run Payroll process time by up to{" "}
@@ -486,8 +759,8 @@ export default function Home() {
                                 junior engineers along the way.
                             </p>
                             <p style={{ margin: 0 }}>
-                                Lately I build with AI in the loop — LLM API integration and
-                                AI-assisted development — to ship features faster without cutting
+                                Lately I build with AI in the loop, using LLM API integration and
+                                AI-assisted development, to ship features faster without cutting
                                 corners on tests or clean architecture.
                             </p>
                             <div
@@ -543,7 +816,7 @@ export default function Home() {
                         }}
                     >
                         <div>
-                            <Eyebrow>02 — Experience</Eyebrow>
+                            <Eyebrow>02 / Experience</Eyebrow>
                             <h2
                                 style={{
                                     margin: "16px 0 0",
@@ -734,7 +1007,7 @@ export default function Home() {
                         }}
                     >
                         <div>
-                            <Eyebrow>03 — Selected Work</Eyebrow>
+                            <Eyebrow>03 / Selected Work</Eyebrow>
                             <h2
                                 style={{
                                     margin: "16px 0 0",
@@ -764,158 +1037,7 @@ export default function Home() {
                             All on GitHub →
                         </a>
                     </div>
-                    <div className="work-grid">
-                        {PROJECTS.map((p) => (
-                            <article
-                                key={p.name}
-                                data-reveal
-                                className="proj-card"
-                                style={{
-                                    background: "var(--surface)",
-                                    border: "1px solid var(--line)",
-                                    borderRadius: 18,
-                                    overflow: "hidden",
-                                    display: "flex",
-                                    flexDirection: "column",
-                                }}
-                            >
-                                <div
-                                    style={{
-                                        position: "relative",
-                                        aspectRatio: "16 / 10",
-                                        overflow: "hidden",
-                                        background: "var(--surface-2)",
-                                        borderBottom: "1px solid var(--line)",
-                                    }}
-                                >
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                        src={p.img}
-                                        alt={p.name}
-                                        loading="lazy"
-                                        className="proj-img"
-                                        style={{
-                                            width: "100%",
-                                            height: "100%",
-                                            objectFit: "cover",
-                                            display: "block",
-                                        }}
-                                    />
-                                    {p.featured && (
-                                        <span
-                                            style={{
-                                                position: "absolute",
-                                                top: 14,
-                                                left: 14,
-                                                fontWeight: 500,
-                                                fontSize: 10.5,
-                                                letterSpacing: ".08em",
-                                                textTransform: "uppercase",
-                                                background:
-                                                    "color-mix(in srgb,var(--bg) 82%,transparent)",
-                                                backdropFilter: "blur(6px)",
-                                                WebkitBackdropFilter: "blur(6px)",
-                                                border: "1px solid var(--line)",
-                                                color: "var(--fg)",
-                                                padding: "6px 11px",
-                                                borderRadius: 999,
-                                            }}
-                                        >
-                                            ★ Featured
-                                        </span>
-                                    )}
-                                </div>
-                                <div
-                                    style={{
-                                        padding: "22px 22px 24px",
-                                        display: "flex",
-                                        flexDirection: "column",
-                                        gap: 12,
-                                        flex: 1,
-                                    }}
-                                >
-                                    <div
-                                        style={{ display: "flex", flexDirection: "column", gap: 6 }}
-                                    >
-                                        <h3
-                                            style={{
-                                                margin: 0,
-                                                fontWeight: 600,
-                                                fontSize: 20,
-                                                letterSpacing: "-.01em",
-                                                ...display,
-                                            }}
-                                        >
-                                            {p.name}
-                                        </h3>
-                                        <p
-                                            style={{
-                                                margin: 0,
-                                                fontSize: 14.5,
-                                                lineHeight: 1.55,
-                                                color: "var(--muted)",
-                                            }}
-                                        >
-                                            {p.desc}
-                                        </p>
-                                    </div>
-                                    <div
-                                        style={{
-                                            display: "flex",
-                                            flexWrap: "wrap",
-                                            gap: 7,
-                                            marginTop: 2,
-                                        }}
-                                    >
-                                        {p.tags.map((t) => (
-                                            <span
-                                                key={t}
-                                                style={{
-                                                    fontSize: 11.5,
-                                                    color: "var(--muted)",
-                                                    background: "var(--surface-2)",
-                                                    border: "1px solid var(--line)",
-                                                    borderRadius: 7,
-                                                    padding: "5px 9px",
-                                                }}
-                                            >
-                                                {t}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    {p.code && (
-                                        <a
-                                            href={p.code}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="link-accent"
-                                            style={{
-                                                marginTop: "auto",
-                                                textDecoration: "none",
-                                                fontSize: 13,
-                                                fontWeight: 500,
-                                                color: "var(--fg)",
-                                                display: "inline-flex",
-                                                alignItems: "center",
-                                                gap: 8,
-                                                paddingTop: 6,
-                                            }}
-                                        >
-                                            <span
-                                                style={{
-                                                    width: 7,
-                                                    height: 7,
-                                                    borderRadius: "50%",
-                                                    background: "var(--accent)",
-                                                }}
-                                            />
-                                            View code →
-                                        </a>
-                                    )}
-                                </div>
-                            </article>
-                        ))}
-                    </div>
+                    <WorkCarousel />
                 </section>
 
                 {/* Skills */}
@@ -927,7 +1049,7 @@ export default function Home() {
                     }}
                 >
                     <div data-reveal style={{ marginBottom: "clamp(34px,5vw,52px)" }}>
-                        <Eyebrow>04 — Toolkit</Eyebrow>
+                        <Eyebrow>04 / Toolkit</Eyebrow>
                         <h2
                             style={{
                                 margin: "16px 0 0",
@@ -1021,7 +1143,7 @@ export default function Home() {
                             }}
                         />
                         <div style={{ position: "relative" }}>
-                            <Eyebrow>05 — Contact</Eyebrow>
+                            <Eyebrow>05 / Contact</Eyebrow>
                             <h2
                                 style={{
                                     margin: "16px 0 0",

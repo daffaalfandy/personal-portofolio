@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ============================================================================
-   DESIGN TOKENS — warm-paper editorial, clay/terracotta accent
+   DESIGN TOKENS: warm-paper editorial, clay/terracotta accent
    Light is the default. Dark via [data-theme="dark"] on <html>.
 ============================================================================ */
 :root {
@@ -227,14 +227,95 @@ a {
   }
 }
 
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(18px, 2.4vw, 26px);
+/* Work carousel: native scroll-snap track, 3-up / 2-up / 1-up. */
+.work-carousel {
+  --work-gap: clamp(18px, 2.4vw, 26px);
+  --work-per-view: 3;
+}
+.work-track {
+  display: flex;
+  gap: var(--work-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* room for the hover lift + shadow, which would otherwise be clipped */
+  padding: 6px 0 12px;
+}
+.work-track::-webkit-scrollbar {
+  display: none;
+}
+.work-track > .proj-card {
+  flex: 0 0
+    calc(
+      (100% - (var(--work-per-view) - 1) * var(--work-gap)) / var(--work-per-view)
+    );
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (max-width: 1000px) {
+  .work-carousel {
+    --work-per-view: 2;
+  }
 }
 @media (max-width: 720px) {
-  .work-grid {
-    grid-template-columns: 1fr;
+  .work-carousel {
+    --work-per-view: 1;
+  }
+}
+
+.work-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: clamp(18px, 2.4vw, 26px);
+}
+.work-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, opacity 0.3s;
+}
+.work-arrow:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+.work-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.work-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.work-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.work-dot[aria-current="true"] {
+  background: var(--fg);
+  border-color: var(--fg);
+  transform: scale(1.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-track {
+    scroll-behavior: auto;
   }
 }
 
@@ -270,7 +351,7 @@ a {
   }
 }
 
-/* Shared page gutters — kept in CSS so they can shrink on mobile */
+/* Shared page gutters, kept in CSS so they can shrink on mobile */
 .site-main {
   max-width: 1120px;
   margin: 0 auto;
@@ -324,7 +405,7 @@ a {
 }
 
 /* ============================================================================
-   SCROLL REVEAL — honor reduced motion
+   SCROLL REVEAL: honor reduced motion
 ============================================================================ */
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {

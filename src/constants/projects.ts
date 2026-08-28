@@ -19,28 +19,28 @@ export const projects: Project[] = [
 
 Rhizome Core is designed to streamline operations for large-scale farming and plantation businesses. It provides a robust set of tools for managing harvest data, worker compensation, inventory tracking, and financial reporting.
 
-## 🌟 Key Features
+## Key Features
 
-### 🚜 Harvest & Operations
+### Harvest & Operations
 - **Season Management**: Organize operations into seasons with locking support to finalize financial data.
 - **Harvest History**: Detailed tracking of harvest trips, tonnage, locations, and worker allocations.
 - **Reconciliation**: Automated wizard-based process to verify tickets and harvest data.
 
-### 💰 Finance & Billing
+### Finance & Billing
 - **Real-time P&L Dashboard**: Live summary of revenue, wages, HPP (Operational Costs + Inventory Usage), and net profit.
 - **Invoice Management**: Generate invoices based on tonnage and rates per block/site.
 - **Worker Earnings**: Automated wage calculation based on roles and project rates with detailed payslips.
 
-### 📦 Inventory & Assets
+### Inventory & Assets
 - **Stock Tracking**: Real-time monitoring with batch-based tracking.
 - **Transaction Logs**: Detailed history for purchases (stock-in) and usage (stock-out).
 - **Asset Management**: Track machinery, vehicles, and tools used in daily operations.
 
-### 📋 Document Generation
+### Document Generation
 - **Professional PDFs**: High-quality PDFs for Invoices, Surat Jalan (Delivery Notes), and Payslips.
 - **Dot-Matrix Friendly**: Optimized layouts specifically designed for efficient printing on dot-matrix printers.
 
-## 🛠 Technology Stack
+## Technology Stack
 
 - **Backend**: [Laravel 12.x](https://laravel.com)
 - **Frontend**: [Livewire 4.x](https://livewire.laravel.com), [Flux UI](https://fluxui.dev)
@@ -81,7 +81,7 @@ Rhizome Core is designed to streamline operations for large-scale farming and pl
 
 A centralized Data Change Request Backend built to replace legacy spreadsheet workflows for 5 departments.
 
-## 🚨 The Challenge
+## The Challenge
 
 The company's payroll adjustment process was critically inefficient:
 - **Time Consuming**: "Run Payroll" took **8+ hours** to complete.
@@ -89,7 +89,7 @@ The company's payroll adjustment process was critically inefficient:
 - **Business Impact**: Delayed month-end closing and incurred significant overtime costs ($15k/year).
 - **Technical Debt**: Legacy system could not handle concurrent approvals.
 
-## 🛠️ The Solution
+## The Solution
 
 I architected and led the development of a centralized backend system to automate and validate these requests.
 
@@ -100,7 +100,7 @@ I architected and led the development of a centralized backend system to automat
 3.  **Dynamic Database Connections**: Implemented a factory pattern to switch connections (MySQL, PostgreSQL, Oracle) on-demand based on department config.
 4.  **Multi-Level Caching**: Implemented simple caching for static reference data, reducing DB load by 30%.
 
-## 📈 The Outcome
+## The Outcome
 
 Deploying this system transformed the department's workflow:
 - **50% Faster**: Payroll run time dropped from 8 hours to **4 hours**.
@@ -187,7 +187,7 @@ A powerful, offline-first desktop application designed to streamline athlete reg
 
 A real-time e-voting system for RT Chairman elections with remote control capabilities, designed for simplicity and accessibility.
 
-## ✨ Key Features
+## Key Features
 
 - **Dual Interface Architecture**: Specialized views for Kiosk (Voter) and Admin (Committee).
 - **Real-Time Synchronization**: Sub-2-second state updates via Firebase Realtime Database.
@@ -195,7 +195,7 @@ A real-time e-voting system for RT Chairman elections with remote control capabi
 - **Live State Machine**: Managed states from LOCKED → READY → VOTING → COMPLETED.
 - **Accessible Design**: High-contrast UI with large touch targets for elderly accessibility.
 
-## 🚀 Technical Highlights
+## Technical Highlights
 
 - **Next.js 14**: Leveraging App Router for seamless navigation.
 - **Firebase RTDB**: Instantaneous state synchronization across devices.

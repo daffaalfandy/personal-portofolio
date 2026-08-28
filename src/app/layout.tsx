@@ -6,9 +6,9 @@ import "./globals.css";
 ============================================================================ */
 export const metadata: Metadata = {
     metadataBase: new URL("https://daffaalfandy.dev"),
-    title: "Daffa Alfandy — Software Engineer",
+    title: "Daffa Alfandy | Software Engineer",
     description:
-        "Muhammad Daffa Alfandy — a full-stack engineer with 5+ years building scalable backends and full-stack apps in Go, PHP, Python & TypeScript.",
+        "Muhammad Daffa Alfandy is a full-stack engineer with 5+ years building scalable backends and full-stack apps in Go, PHP, Python & TypeScript.",
     keywords: [
         "portfolio",
         "software engineer",
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
         type: "website",
         locale: "en_US",
         url: "https://daffaalfandy.dev",
-        title: "Daffa Alfandy — Software Engineer",
+        title: "Daffa Alfandy | Software Engineer",
         description:
             "Full-stack engineer building scalable backends and full-stack apps in Go, PHP, Python & TypeScript.",
         siteName: "Daffa Alfandy",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Daffa Alfandy — Software Engineer",
+        title: "Daffa Alfandy | Software Engineer",
         description:
             "Full-stack engineer building scalable backends and full-stack apps.",
     },

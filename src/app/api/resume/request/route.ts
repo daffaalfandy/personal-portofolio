@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 
         // Log for MVP (Mock Email Service)
         console.log("----------------------------------------");
-        console.log("📄 NEW RESUME REQUEST");
+        console.log("NEW RESUME REQUEST");
         console.log("----------------------------------------");
         console.log(`Name: ${validatedData.name}`);
         console.log(`Email: ${validatedData.email}`);

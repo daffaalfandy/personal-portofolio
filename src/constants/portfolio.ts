@@ -1,5 +1,5 @@
 /* ============================================================================
-   PORTFOLIO CONTENT — static data driving the single-page site.
+   PORTFOLIO CONTENT: static data driving the single-page site.
    Sourced from the design handoff (design_handoff_portfolio/Portfolio.dc.html).
 ============================================================================ */
 
@@ -35,7 +35,7 @@ export interface Experience {
 export const EXPERIENCES: Experience[] = [
     {
         current: true,
-        period: "Apr 2026 — Present",
+        period: "Apr 2026 - Present",
         role: "Full-stack Software Developer",
         team: "Uninote",
         company: "PT. Hama Smart Solution",
@@ -43,12 +43,12 @@ export const EXPERIENCES: Experience[] = [
         points: [
             "Building Uninote, an automated meeting-recorder bot for Google Meet and Zoom that captures, transcribes and processes recordings.",
             "Introduced feature flags and gradual rollout for safer continuous delivery and controlled production releases.",
-            "Designed and led a structured Gitflow workflow across three repos — cutting active branches by ~90% and removing recurring merge conflicts.",
+            "Designed and led a structured Gitflow workflow across three repos, cutting active branches by ~90% and removing recurring merge conflicts.",
             "Leading the Salesforce CRM integration as primary owner.",
         ],
     },
     {
-        period: "Oct 2025 — Mar 2026",
+        period: "Oct 2025 - Mar 2026",
         role: "Full-stack Software Developer",
         team: "Japan Project",
         company: "PT. Hama Smart Solution",
@@ -60,30 +60,30 @@ export const EXPERIENCES: Experience[] = [
         ],
     },
     {
-        period: "Jul 2025 — Oct 2025",
+        period: "Jul 2025 - Oct 2025",
         role: "Software Engineer 2 (Backend)",
         team: "Mekari",
         company: "PT. Mid Solusi Nusantara",
         loc: "Jakarta, ID",
         points: [
-            "Led a high-impact cross-team initiative as primary owner, coordinating four teams across tribes.",
+            "Led a high-impact cross-team initiative on Talenta (Mekari's HR & payroll platform) as primary owner, coordinating four teams across tribes.",
             "Mentored junior engineers, ran code reviews and guided technical design decisions.",
         ],
     },
     {
-        period: "May 2022 — Jul 2025",
+        period: "May 2022 - Jul 2025",
         role: "Software Engineer 1 (Backend)",
         team: "Mekari",
         company: "PT. Mid Solusi Nusantara",
         loc: "Jakarta, ID",
         points: [
-            "Reduced the Run Payroll process duration by up to 50% through targeted optimizations.",
+            "Reduced Talenta's Run Payroll process duration by up to 50% through targeted optimizations.",
             "Drove research to migrate the Payroll domain from PHP to Golang for better performance and maintainability.",
             "Owned initiatives end-to-end, from research and RFC through production release.",
         ],
     },
     {
-        period: "Sep 2021 — Mar 2022",
+        period: "Sep 2021 - Mar 2022",
         role: "Software Engineer Intern (Backend)",
         team: "Mekari",
         company: "PT. Mid Solusi Nusantara",
@@ -94,7 +94,7 @@ export const EXPERIENCES: Experience[] = [
         ],
     },
     {
-        period: "Nov 2021 — May 2022",
+        period: "Nov 2021 - May 2022",
         role: "Backend Engineer",
         team: "Freelance",
         company: "Notary Office Project",
@@ -114,14 +114,14 @@ export interface Education {
 
 export const EDUCATION: Education[] = [
     {
-        period: "2018 — 2023",
-        school: "UPN “Veteran” Yogyakarta",
+        period: "2018 - 2023",
+        school: "UPN \"Veteran\" Yogyakarta",
         detail: "B.Sc. Computer Science · GPA 3.67 / 4.00",
     },
     {
-        period: "2021 — 2022",
+        period: "2021 - 2022",
         school: "Bangkit Academy (led by Google)",
-        detail: "Cloud Computing Path — Graduate",
+        detail: "Cloud Computing Path, Graduate",
     },
 ];
 
@@ -135,6 +135,30 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+    {
+        name: "Uninote",
+        featured: true,
+        desc: "Meeting-recorder bot for Google Meet and Zoom. Captures, transcribes and LLM-summarizes calls. Async FastAPI backend, React 19 front end, blue/green on AWS ECS.",
+        img: "/images/uninote/1.png",
+        tags: ["FastAPI", "Python", "React 19", "PostgreSQL", "LangChain", "AWS ECS"],
+        code: null,
+    },
+    {
+        name: "iBOSS",
+        featured: true,
+        desc: "Permit-licensing platform for BP Batam, integrated end-to-end with Indonesia's national OSS-RBA gateway: SSO, permit routing and license status writeback.",
+        img: "/images/iboss/1.png",
+        tags: ["Laravel", "PHP", "Oracle", "REST API", "SSO"],
+        code: null,
+    },
+    {
+        name: "Talenta Payroll",
+        featured: true,
+        desc: "Payroll domain of Mekari Talenta, Indonesia's leading HRIS. Cut Run Payroll duration by up to 50% and led the PHP-to-Golang migration research.",
+        img: "https://placehold.co/1200x800/efe8dc/b9532f?text=Talenta",
+        tags: ["PHP", "Golang", "MySQL", "Payroll Domain", "Performance"],
+        code: null,
+    },
     {
         name: "Rhizome Core",
         featured: true,
@@ -175,10 +199,10 @@ export interface SkillGroup {
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
-    { name: "AI & LLM", items: ["LLM API Integration", "Prompt Engineering", "AI-assisted Development"] },
+    { name: "AI & LLM", items: ["LLM API Integration", "LangChain", "Prompt Engineering", "AI-assisted Development"] },
     { name: "Backend", items: ["Golang", "Python", "PHP", "Node.js", "Django / DRF", "Laravel", "FastAPI / Flask"] },
     { name: "Frontend", items: ["React", "TypeScript", "JavaScript", "Vue.js", "Tailwind CSS", "Livewire"] },
     { name: "Databases", items: ["PostgreSQL", "MySQL / MariaDB", "DynamoDB", "MongoDB", "Oracle"] },
-    { name: "DevOps", items: ["Docker", "CI/CD", "Git", "Gitflow"] },
+    { name: "DevOps", items: ["AWS (ECS, Lambda, S3)", "Docker", "CI/CD", "Git", "Gitflow"] },
     { name: "Practices", items: ["Clean Architecture", "TDD", "Agile / Scrum", "Domain-Driven Design", "Feature Flags"] },
 ];
